@@ -1,51 +1,40 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CRM System - Старт</title>
-    <style>
-        body {
-            margin: 0;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            text-align: center;
-        }
-        .container {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 40px 60px;
-            border-radius: 20px;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-        }
-        h1 {
-            font-size: 3em;
-            margin-bottom: 10px;
-        }
-        p {
-            font-size: 1.2em;
-            opacity: 0.9;
-        }
-        .badge {
-            display: inline-block;
-            margin-top: 20px;
-            padding: 8px 16px;
-            background: #4caf50;
-            border-radius: 50px;
-            font-weight: bold;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <h1>CRM System</h1>
-        <p>Сервер работает</p>
-        <div class="badge">день 1</div>
+{% extends "base.html" %}
+{% block content %}
+    <div class="header-with-characters">
+        <div class="char santa">🎅🎁</div>
+        <div>
+            <h1 class="page-title">Дашборд</h1>
+            <p class="page-subtitle">Общая сводка по проектам и задачам</p>
+        </div>
     </div>
-</body>
-</html>
+
+    <div class="stats-grid">
+        <div class="stat-card"><div class="label">Пользователей</div><div class="value">{{ stats.users }}</div></div>
+        <div class="stat-card"><div class="label">Проектов</div><div class="value">{{ stats.projects }}</div></div>
+        <div class="stat-card"><div class="label">Задач</div><div class="value">{{ stats.tasks }}</div></div>
+        <div class="stat-card"><div class="label">Комментариев</div><div class="value">{{ stats.comments }}</div></div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">Последние задачи</div>
+        <table>
+            <thead>
+                <tr><th>Задача</th><th>Проект</th><th>Исполнитель</th><th>Статус</th></tr>
+            </thead>
+            <tbody>
+            {% for task in recent_tasks %}
+                <tr>
+                    <td>{{ task.title }}</td>
+                    <td>{{ task.project.name }}</td>
+                    <td>{{ task.assignee.username }}</td>
+                    <td>
+                        {% if task.status == 'todo' %}<span class="badge badge-todo">К выполнению</span>
+                        {% elif task.status == 'in_progress' %}<span class="badge badge-in_progress">В работе</span>
+                        {% else %}<span class="badge badge-done">Выполнено</span>{% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

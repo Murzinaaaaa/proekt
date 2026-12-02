@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+    <div style="text-align: center; margin-bottom: 30px;">
+        <h1 class="page-title">Проекты 🎄</h1>
+        <p class="page-subtitle">Список проектов компании</p>
+    </div>
+    <div class="projects-grid">
+    {% for p in projects %}
+        <div class="project-card">
+            <h3>{{ p.name }}</h3>
+            <p>{{ p.description }}</p>
+            <div class="meta">
+                <span>Владелец: <strong>{{ p.owner.username }}</strong></span>
+                <span>Задач: {{ p.tasks|length }}</span>
+            </div>
+        </div>
+    {% endfor %}
+    </div>
+{% endblock %}

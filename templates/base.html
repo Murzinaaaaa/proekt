@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Новогодняя CRM</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="brand">CRM<span>.pro</span> ❄️</a>
+        <ul>
+            <li><a href="/" class="nav-link {% if active == 'index' %}active{% endif %}">Дашборд</a></li>
+            <li><a href="/users" class="nav-link {% if active == 'users' %}active{% endif %}">Пользователи</a></li>
+            <li><a href="/projects" class="nav-link {% if active == 'projects' %}active{% endif %}">Проекты</a></li>
+            <li><a href="/tasks" class="nav-link {% if active == 'tasks' %}active{% endif %}">Задачи</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Олень в правом нижнем углу -->
+    <div class="reindeer-fixed">🦌</div>
+</body>
+</html>

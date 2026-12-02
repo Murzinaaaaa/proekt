@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+    <div style="text-align: center; margin-bottom: 30px;">
+        <h1 class="page-title">Пользователи ❄️</h1>
+        <p class="page-subtitle">Все сотрудники в системе</p>
+    </div>
+    <table>
+        <thead><tr><th>ID</th><th>Логин</th><th>Email</th><th>Роль</th></tr></thead>
+        <tbody>
+        {% for u in users %}
+            <tr>
+                <td>{{ u.id }}</td><td><strong>{{ u.username }}</strong></td><td>{{ u.email }}</td>
+                <td>
+                    {% if u.role == 'manager' %}<span class="badge badge-manager">Менеджер</span>
+                    {% else %}<span class="badge badge-executor">Исполнитель</span>{% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
