@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 from flask import Flask, render_template, request, redirect, url_for, flash
 from flask_login import LoginManager, login_user, logout_user, login_required, current_user
 from models import db, User, Project, Task, Comment
@@ -176,4 +177,15 @@ if __name__ == "__main__":
 
             print('База создана! Админ: admin / admin123')
 
+=======
+from flask import Flask, render_template
+
+app = Flask(__name__)
+
+@app.route('/')
+def index():
+    return render_template('index.html')
+
+if __name__ == '__main__':
+>>>>>>> 7ecb5c28e3f36207dd8b67ca28b09f83e87ff469
     app.run(debug=True, port=5000)
