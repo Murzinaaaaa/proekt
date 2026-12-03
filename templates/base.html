@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>CRM.pro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Меню сверху -->
+    <nav class="navbar">
+        <div class="nav-brand">CRM.pro </div>
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}">Дашборд</a>
+            <a href="{{ url_for('users_page') }}">Пользователи</a>
+
+            {% if current_user.is_authenticated %}
+                {% if current_user.is_admin() %}
+                    <a href="{{ url_for('admin_page') }}" class="admin-link">Админ</a>
+                {% endif %}
+                <span class="user-name"> {{ current_user.username }}</span>
+                <a href="{{ url_for('logout') }}" class="logout-link">Выйти</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Войти</a>
+                <a href="{{ url_for('register') }}">Регистрация</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- Сообщения (ошибки и успехи) -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Содержимое страницы -->
+    <div class="content">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

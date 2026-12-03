@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-card">
+    <div class="header-with-characters">
+        <div>
+            <h1 class="page-title">Дашборд</h1>
+            <p class="page-subtitle">Общая сводка по проектам и задачам</p>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="label">ПОЛЬЗОВАТЕЛЕЙ</div>
+            <div class="value">{{ stats.users }}</div>
+        </div>
+        <div class="stat-card">
+            <div class="label">ПРОЕКТОВ</div>
+            <div class="value">{{ stats.projects }}</div>
+        </div>
+        <div class="stat-card">
+            <div class="label">ЗАДАЧ</div>
+            <div class="value">{{ stats.tasks }}</div>
+        </div>
+        <div class="stat-card">
+            <div class="label">КОММЕНТАРИЕВ</div>
+            <div class="value">{{ stats.comments }}</div>
+        </div>
+    </div>
+</div>
+{% endblock %}

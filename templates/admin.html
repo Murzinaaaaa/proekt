@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-card">
+    <h1 class="page-title">Админ-панель</h1>
+    <p class="page-subtitle">Управление пользователями</p>
+
+    <div class="card">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Имя</th>
+                    <th>Роль</th>
+                    <th>Действие</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.id }}</td>
+                    <td>{{ user.username }}</td>
+                    <td>
+                        {% if user.role == 'admin' %}
+                            <span class="badge badge-admin">Админ</span>
+                        {% else %}
+                            <span class="badge badge-user">Пользователь</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if user.role != 'admin' %}
+                            <a href="{{ url_for('admin_delete', user_id=user.id) }}"
+                               class="btn-danger"
+                               onclick="return confirm('Удалить?')">Удалить</a>
+                        {% else %}
+                            <span class="text-muted">нельзя</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

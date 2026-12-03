@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+    <div style="text-align: center; margin-bottom: 30px;">
+        <h1 class="page-title">Задачи </h1>
+        <p class="page-subtitle">Все задачи по проектам</p>
+    </div>
+    <table>
+        <thead><tr><th>ID</th><th>Задача</th><th>Проект</th><th>Исполнитель</th><th>Статус</th></tr></thead>
+        <tbody>
+        {% for t in tasks %}
+            <tr>
+                <td>{{ t.id }}</td><td><strong>{{ t.title }}</strong></td><td>{{ t.project.name }}</td><td>{{ t.assignee.username }}</td>
+                <td>
+                    {% if t.status == 'todo' %}<span class="badge badge-todo">К выполнению</span>
+                    {% elif t.status == 'in_progress' %}<span class="badge badge-in_progress">В работе</span>
+                    {% else %}<span class="badge badge-done">Выполнено</span>{% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
